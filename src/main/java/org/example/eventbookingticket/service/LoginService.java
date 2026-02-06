@@ -5,7 +5,7 @@ import org.example.eventbookingticket.model.User;
 
 public class LoginService {
     private UserDAO userDAO = new UserDAO();
-    private static User currentUser; // This stores the logged-in user
+    private static User currentUser;
 
     public boolean login(String username, String password) {
         User user = userDAO.login(username, password);
