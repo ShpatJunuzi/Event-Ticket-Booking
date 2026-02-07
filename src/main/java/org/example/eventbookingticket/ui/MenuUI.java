@@ -1,5 +1,6 @@
 package org.example.eventbookingticket.ui;
 
+import org.example.eventbookingticket.service.BookingService;
 import org.example.eventbookingticket.dao.EventDAO;
 import org.example.eventbookingticket.model.Event;
 import org.example.eventbookingticket.model.User;
@@ -11,6 +12,7 @@ public class MenuUI {
     private Scanner scanner = new Scanner(System.in);
     private LoginService loginService = new LoginService();
     private EventDAO eventDAO = new EventDAO();
+    private BookingService bookingService = new BookingService();
 
     public void start() {
         while (true) {
@@ -70,20 +72,28 @@ public class MenuUI {
     }
 
     private void handleAddEvent() {
-        System.out.print("Title: ");
-        String t = scanner.nextLine();
-        System.out.print("Desc: ");
-        String d = scanner.nextLine();
-        System.out.print("Tickets: ");
-        int q = Integer.parseInt(scanner.nextLine());
-        eventDAO.addEvent(t, d, q);
-        System.out.println("Added!");
+        try {
+            System.out.print("Title: ");
+            String t = scanner.nextLine();
+            System.out.print("Desc: ");
+            String d = scanner.nextLine();
+            System.out.print("Tickets: ");
+            int q = Integer.parseInt(scanner.nextLine());
+            eventDAO.addEvent(t, d, q);
+            System.out.println("Added!");
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Tickets must be a number!");
+        }
     }
 
     private void handleBooking() {
-        System.out.print("Event ID: ");
-        int id = Integer.parseInt(scanner.nextLine());
-        eventDAO.bookTicket(LoginService.getCurrentUser().getUserId(), id);
-        System.out.println("Booked!");
+        try {
+            System.out.print("Event ID: ");
+            int id = Integer.parseInt(scanner.nextLine());
+            String result = bookingService.createBooking(LoginService.getCurrentUser().getUserId(), id);
+            System.out.println(result);
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Enter a number!");
+        }
     }
 }

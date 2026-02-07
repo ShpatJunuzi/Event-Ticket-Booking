@@ -9,7 +9,6 @@ public class EventBookingTicketApplication {
     public static void main(String[] args) {
         SpringApplication.run(EventBookingTicketApplication.class, args);
 
-        // Start our UI
         MenuUI gui = new MenuUI();
         gui.start();
     }

@@ -65,4 +65,13 @@ public class EventDAO {
             }
         } catch (Exception e) { e.printStackTrace(); }
     }
+
+    public Event getEventById(int id) {
+        for (Event e : getAllEvents()) {
+            if (e.getEventId() == id) {
+                return e;
+            }
+        }
+        return null;
+    }
 }
